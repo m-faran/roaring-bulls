@@ -353,9 +353,11 @@
   transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-.ink-press:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0 0 var(--shadow-ink);
+@media (hover: hover) {
+  .ink-press:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 0 var(--shadow-ink);
+  }
 }
 
 .ink-press:active {

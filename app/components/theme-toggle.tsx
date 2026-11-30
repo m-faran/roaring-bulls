@@ -6,7 +6,7 @@ import { Sun, Moon } from "lucide-react";
 
 const subscribe = () => () => {};
 
-export function ThemeToggle() {
+export function ThemeToggle({ showLabel = false }: { showLabel?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     subscribe,
@@ -18,8 +18,13 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex size-9 cursor-pointer items-center justify-center text-ink transition-transform hover:scale-110"
+      className={
+        showLabel
+          ? "ink-border-thin ink-press inline-flex min-h-[44px] cursor-pointer items-center gap-2 bg-paper-white px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-ink"
+          : "inline-flex size-9 cursor-pointer items-center justify-center text-ink transition-transform hover:scale-110"
+      }
       aria-label="Toggle theme"
     >
       {mounted ? (
@@ -30,6 +35,9 @@ export function ThemeToggle() {
         )
       ) : (
         <span className="size-[18px]" />
+      )}
+      {showLabel && mounted && (
+        <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
       )}
     </button>
   );

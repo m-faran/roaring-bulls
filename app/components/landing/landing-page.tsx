@@ -104,7 +104,7 @@ export function LandingPage() {
       </div>
 
       {/* ============ HERO ============ */}
-      <section className="relative flex min-h-[calc(100vh-116px)] flex-col justify-between overflow-hidden">
+      <section className="relative flex flex-col justify-between overflow-hidden md:min-h-[min(calc(100svh-116px),840px)]">
         {/* Light-mode green-only directional corner wash */}
         <div
           aria-hidden="true"
@@ -124,15 +124,15 @@ export function LandingPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1780px] flex-1 flex-col justify-between px-[4vw] py-6 sm:py-10 lg:py-12">
-          {/* Desktop Interlocking Poster Stage */}
-          <div className="my-auto hidden w-full items-center justify-center lg:flex">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1780px] flex-1 flex-col justify-between px-4 pb-8 pt-6 sm:px-[4vw] md:py-10 lg:py-12">
+          {/* Desktop & Tablet / Android Desktop Mode (md+) Interlocking Poster Stage */}
+          <div className="my-auto hidden w-full items-center justify-center md:flex">
             {/* Left: Tall condensed SWIPE / SOLANA */}
             <h1 className="relative z-10 shrink-0 font-poster font-normal uppercase leading-[0.84] tracking-[-0.02em] text-ink">
-              <span className="block text-[clamp(6.5rem,12.2vw,14.2rem)]">
+              <span className="block text-[clamp(3.6rem,12.2vw,14.2rem)]">
                 SWIPE
               </span>
-              <span className="mt-[0.4vw] block pl-[1.8vw] text-[clamp(5.75rem,10.8vw,12.5rem)]">
+              <span className="mt-[0.4vw] block pl-[1.8vw] text-[clamp(3.2rem,10.8vw,12.5rem)]">
                 SOLANA
               </span>
               <span className="sr-only"> STOCKS.</span>
@@ -162,27 +162,24 @@ export function LandingPage() {
               aria-hidden="true"
               className="relative z-10 -ml-[6.2vw] mt-[8.2vw] shrink-0 self-center"
             >
-              <span className="ink-border ink-shadow inline-block whitespace-nowrap bg-sol-green py-[0.85vw] pl-[3.2vw] pr-[1.5vw] font-poster text-[clamp(5.25rem,9.9vw,11.4rem)] font-normal uppercase leading-[0.84] tracking-[-0.02em] text-ink">
+              <span className="ink-border ink-shadow inline-block whitespace-nowrap bg-sol-green py-[0.85vw] pl-[3.2vw] pr-[1.5vw] font-poster text-[clamp(2.9rem,9.9vw,11.4rem)] font-normal uppercase leading-[0.84] tracking-[-0.02em] text-ink">
                 STOCKS.
               </span>
             </div>
           </div>
 
-          {/* Mobile / Tablet Stacked Poster Stage */}
-          <div className="my-auto flex flex-col gap-4 lg:hidden">
-            <h1 className="font-poster font-normal uppercase leading-[0.86] tracking-[-0.02em] text-ink">
-              <span className="block text-[clamp(4rem,17vw,6.5rem)]">
-                SWIPE
+          {/* Mobile (< md) Tight Centered Poster Lockup */}
+          <div className="my-auto flex flex-col items-center text-center md:hidden">
+            <h1 className="font-poster font-normal uppercase tracking-[-0.02em] text-ink">
+              <span className="block text-[clamp(2.8rem,13.5vw,4.5rem)] leading-[0.88]">
+                SWIPE SOLANA
               </span>
-              <span className="mt-1 block text-[clamp(3.5rem,15vw,5.75rem)]">
-                SOLANA
-              </span>
-              <span className="ink-border ink-shadow-sm mt-2.5 inline-block bg-sol-green px-4 py-1.5 text-[clamp(3rem,13vw,5rem)] text-ink">
+              <span className="ink-border ink-shadow-sm mt-2 inline-block -rotate-1 bg-sol-green px-4 py-1 text-[clamp(2.75rem,13vw,4.25rem)] leading-[0.86] text-ink">
                 STOCKS.
               </span>
             </h1>
 
-            <div className="mx-auto w-full max-w-[290px] sm:max-w-[360px]">
+            <div className="mt-3 w-[225px] sm:w-[270px]">
               <div className="relative aspect-square w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
                 <img
@@ -202,16 +199,16 @@ export function LandingPage() {
           </div>
 
           {/* Centered bold subheading & CTAs */}
-          <div className="relative z-30 mx-auto mt-6 flex max-w-2xl flex-col items-center gap-5 text-center lg:mt-4">
-            <p className="text-base font-bold leading-relaxed text-ink sm:text-lg">
+          <div className="relative z-30 mx-auto mt-4 flex max-w-2xl flex-col items-center gap-4 text-center md:mt-4 md:gap-5">
+            <p className="text-sm font-bold leading-snug text-ink sm:text-base sm:leading-relaxed lg:text-lg">
               Skip the order books. Cap your budget, pick a risk tier, and
               swipe blue chips, pre-IPO unicorns, and memes into one basket.
             </p>
 
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
               <button
                 onClick={handleLaunchApp}
-                className="ink-border ink-shadow ink-press inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-sol-green px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink sm:w-auto"
+                className="ink-border ink-shadow ink-press inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 bg-sol-green px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink sm:w-auto"
               >
                 <span>Start Swiping</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={3} />
@@ -219,7 +216,7 @@ export function LandingPage() {
 
               <a
                 href="#how-it-works"
-                className="ink-border-thin ink-press inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-paper-white px-6 py-3.5 text-sm font-bold text-ink sm:w-auto"
+                className="ink-border-thin ink-press inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 bg-paper-white px-6 py-3 text-sm font-bold text-ink sm:w-auto sm:py-3.5"
               >
                 <span>How It Works</span>
                 <ChevronDown className="h-4 w-4" strokeWidth={3} />
@@ -580,30 +577,30 @@ export function LandingPage() {
       </section>
 
       {/* ============ ILLUSTRATED FOOTER ============ */}
-      <footer className="relative flex min-h-[700px] w-full flex-col justify-between overflow-hidden border-t-[3px] border-ink bg-[#121212] text-[#f5f1e8] lg:min-h-[820px]">
-        {/* Full-bleed trading bull illustration */}
+      <footer className="relative flex w-full flex-col justify-between overflow-hidden border-t-[3px] border-ink bg-[#121212] text-[#f5f1e8] md:min-h-[760px] lg:min-h-[820px]">
+        {/* Desktop (md+) full-bleed trading bull illustration */}
         {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
         <img
           src="/footer-bull-2.jpg"
           alt="Roaring Bulls mascot trading stocks at a desk"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-bottom md:block"
         />
 
-        {/* Subtle top & bottom scrims so links stay readable without hiding the bull or chart */}
+        {/* Desktop top & bottom scrims */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 hidden md:block"
           style={{
             background:
               "linear-gradient(to bottom, rgba(18, 18, 18, 0.88) 0%, rgba(18, 18, 18, 0.42) 26%, transparent 48%), linear-gradient(to top, rgba(14, 15, 20, 0.90) 0%, rgba(14, 15, 20, 0.35) 14%, transparent 24%)",
           }}
         />
 
-        {/* Top content grid */}
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        {/* Top content grid (clean #121212 surface on mobile so links never collide with bull) */}
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-4 pt-10 sm:px-6 md:pb-0 md:pt-14">
+          <div className="grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-12">
             {/* Left: Wordmark & description */}
-            <div className="space-y-4 lg:col-span-5">
+            <div className="space-y-3 lg:col-span-5">
               <p className="font-display text-xl font-black uppercase tracking-tight text-[#f5f1e8]">
                 ROARING BULLS
               </p>
@@ -614,8 +611,8 @@ export function LandingPage() {
             </div>
 
             {/* Right: 3 clean navigation columns */}
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-              <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:col-span-7">
+              <div className="space-y-2.5">
                 <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
                   Product
                 </h3>
@@ -659,7 +656,7 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
                   Risk Tiers
                 </h3>
@@ -687,7 +684,7 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
                   Guide & Status
                 </h3>
@@ -720,9 +717,27 @@ export function LandingPage() {
           </div>
         </div>
 
+        {/* Mobile (< md) uncropped trading bull scene placed cleanly below links */}
+        <div className="relative my-2 w-full md:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
+          <img
+            src="/footer-bull-2.jpg"
+            alt="Roaring Bulls mascot trading stocks at a desk"
+            className="aspect-[16/9] w-full select-none object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to bottom, #121212 0%, rgba(18, 18, 18, 0) 24%), linear-gradient(to top, #121212 0%, rgba(18, 18, 18, 0) 24%)",
+            }}
+          />
+        </div>
+
         {/* Bottom hairline bar */}
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-6 pt-4 sm:px-6">
-          <div className="flex flex-col items-center justify-between gap-3 border-t border-[#f5f1e8]/20 pt-5 font-mono text-xs text-[#f5f1e8]/75 sm:flex-row">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pt-4">
+          <div className="flex flex-col items-center justify-between gap-2 border-t border-[#f5f1e8]/20 pt-4 text-center font-mono text-[11px] text-[#f5f1e8]/75 sm:flex-row sm:text-left sm:text-xs">
             <span>© 2026 Roaring Bulls. All rights reserved.</span>
             <span>
               Solana Devnet Locked • Simulated Execution • Live Prices
