@@ -131,7 +131,7 @@ export function WalletButton() {
         <button
           ref={triggerRef}
           onClick={login}
-          className="ink-border ink-shadow-sm ink-press cursor-pointer bg-sol-green px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink"
+          className="ink-border-thin ink-shadow-sm ink-press cursor-pointer bg-paper px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-ink transition-colors hover:bg-sol-green hover:text-[#111111] sm:px-5 sm:py-2.5"
         >
           Connect Wallet
         </button>

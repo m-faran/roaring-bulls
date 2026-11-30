@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useBasket } from "@/app/lib/store/basket-context";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { HeroSection } from "./hero-variants";
+import { RiskTier } from "@/app/lib/data/stocks-catalog";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 
 const TICKER_ITEMS = [
   "TSLAx +14.85%",
@@ -17,7 +18,8 @@ const TICKER_ITEMS = [
 ];
 
 export function LandingPage() {
-  const { setActiveTab, setIsStrategyWizardOpen } = useBasket();
+  const router = useRouter();
+  const { setActiveTab, setRiskTier, setIsPortfolioOpen } = useBasket();
 
   // Mini interactive demo state on the landing page
   const [demoBudget, setDemoBudget] = useState(1.0);
@@ -102,10 +104,133 @@ export function LandingPage() {
       </div>
 
       {/* ============ HERO ============ */}
-      <HeroSection onLaunch={handleLaunchApp} />
+      <section className="relative flex min-h-[calc(100vh-116px)] flex-col justify-between overflow-hidden">
+        {/* Light-mode green-only directional corner wash */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 dark:hidden"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 46% 62% at 6% 8%, rgba(20, 241, 149, 0.72) 0%, rgba(20, 241, 149, 0.24) 44%, transparent 76%), radial-gradient(ellipse 38% 52% at 96% 94%, rgba(20, 241, 149, 0.46) 0%, transparent 72%)",
+          }}
+        />
+        {/* Dark-mode green directional corner wash */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 hidden dark:block"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 62% 68% at 18% 0%, rgba(20, 241, 149, 0.44) 0%, rgba(13, 36, 23, 0.65) 48%, transparent 80%), radial-gradient(ellipse 40% 50% at 96% 94%, rgba(20, 241, 149, 0.18) 0%, transparent 74%)",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[1780px] flex-1 flex-col justify-between px-[4vw] py-6 sm:py-10 lg:py-12">
+          {/* Desktop Interlocking Poster Stage */}
+          <div className="my-auto hidden w-full items-center justify-center lg:flex">
+            {/* Left: Tall condensed SWIPE / SOLANA */}
+            <h1 className="relative z-10 shrink-0 font-poster font-normal uppercase leading-[0.84] tracking-[-0.02em] text-ink">
+              <span className="block text-[clamp(6.5rem,12.2vw,14.2rem)]">
+                SWIPE
+              </span>
+              <span className="mt-[0.4vw] block pl-[1.8vw] text-[clamp(5.75rem,10.8vw,12.5rem)]">
+                SOLANA
+              </span>
+              <span className="sr-only"> STOCKS.</span>
+            </h1>
+
+            {/* Center: Giant unboxed roaring bull interlocking left & right */}
+            <div className="relative z-20 -ml-[5.2vw] w-[35vw] max-w-[600px] shrink-0 self-center">
+              <div className="relative aspect-square w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
+                <img
+                  src="/logo-light.png"
+                  alt="Roaring Bulls logo"
+                  className="pointer-events-none h-full w-full select-none object-contain drop-shadow-[0_10px_14px_rgba(17,17,17,0.16)] dark:hidden"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
+                <img
+                  src="/logo-dark.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none hidden h-full w-full select-none object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.95)] dark:block"
+                />
+              </div>
+            </div>
+
+            {/* Right: Sharp Solana Green STOCKS. ink box kissing bull chest */}
+            <div
+              aria-hidden="true"
+              className="relative z-10 -ml-[6.2vw] mt-[8.2vw] shrink-0 self-center"
+            >
+              <span className="ink-border ink-shadow inline-block whitespace-nowrap bg-sol-green py-[0.85vw] pl-[3.2vw] pr-[1.5vw] font-poster text-[clamp(5.25rem,9.9vw,11.4rem)] font-normal uppercase leading-[0.84] tracking-[-0.02em] text-ink">
+                STOCKS.
+              </span>
+            </div>
+          </div>
+
+          {/* Mobile / Tablet Stacked Poster Stage */}
+          <div className="my-auto flex flex-col gap-4 lg:hidden">
+            <h1 className="font-poster font-normal uppercase leading-[0.86] tracking-[-0.02em] text-ink">
+              <span className="block text-[clamp(4rem,17vw,6.5rem)]">
+                SWIPE
+              </span>
+              <span className="mt-1 block text-[clamp(3.5rem,15vw,5.75rem)]">
+                SOLANA
+              </span>
+              <span className="ink-border ink-shadow-sm mt-2.5 inline-block bg-sol-green px-4 py-1.5 text-[clamp(3rem,13vw,5rem)] text-ink">
+                STOCKS.
+              </span>
+            </h1>
+
+            <div className="mx-auto w-full max-w-[290px] sm:max-w-[360px]">
+              <div className="relative aspect-square w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
+                <img
+                  src="/logo-light.png"
+                  alt="Roaring Bulls logo"
+                  className="pointer-events-none h-full w-full select-none object-contain drop-shadow-[0_10px_14px_rgba(17,17,17,0.16)] dark:hidden"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
+                <img
+                  src="/logo-dark.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none hidden h-full w-full select-none object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.95)] dark:block"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Centered bold subheading & CTAs */}
+          <div className="relative z-30 mx-auto mt-6 flex max-w-2xl flex-col items-center gap-5 text-center lg:mt-4">
+            <p className="text-base font-bold leading-relaxed text-ink sm:text-lg">
+              Skip the order books. Cap your budget, pick a risk tier, and
+              swipe blue chips, pre-IPO unicorns, and memes into one basket.
+            </p>
+
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <button
+                onClick={handleLaunchApp}
+                className="ink-border ink-shadow ink-press inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-sol-green px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink sm:w-auto"
+              >
+                <span>Start Swiping</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={3} />
+              </button>
+
+              <a
+                href="#how-it-works"
+                className="ink-border-thin ink-press inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-paper-white px-6 py-3.5 text-sm font-bold text-ink sm:w-auto"
+              >
+                <span>How It Works</span>
+                <ChevronDown className="h-4 w-4" strokeWidth={3} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ============ INTERACTIVE DEMO: paper ticket ============ */}
-      <section className="border-y-[3px] border-ink bg-paper-deep">
+      <section id="demo-ticket" className="border-y-[3px] border-ink bg-paper-deep">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left: copy */}
@@ -451,22 +576,160 @@ export function LandingPage() {
               <ArrowRight className="h-5 w-5" strokeWidth={3} />
             </button>
           </div>
+        </div>
+      </section>
 
-          <div className="flex flex-col items-center justify-between gap-4 border-t-2 border-dashed border-white/40 pt-10 font-mono text-xs sm:flex-row">
-            <div className="flex items-center gap-2">
-              <span className="font-bold">Roaring Bulls</span>
-              <span className="opacity-70">
-                • Basket curation based portfolio allocation for Tokenized
-                Equities
-              </span>
+      {/* ============ ILLUSTRATED FOOTER ============ */}
+      <footer className="relative flex min-h-[700px] w-full flex-col justify-between overflow-hidden border-t-[3px] border-ink bg-[#121212] text-[#f5f1e8] lg:min-h-[820px]">
+        {/* Full-bleed trading bull illustration */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
+        <img
+          src="/footer-bull-2.jpg"
+          alt="Roaring Bulls mascot trading stocks at a desk"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom"
+        />
+
+        {/* Subtle top & bottom scrims so links stay readable without hiding the bull or chart */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(18, 18, 18, 0.88) 0%, rgba(18, 18, 18, 0.42) 26%, transparent 48%), linear-gradient(to top, rgba(14, 15, 20, 0.90) 0%, rgba(14, 15, 20, 0.35) 14%, transparent 24%)",
+          }}
+        />
+
+        {/* Top content grid */}
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            {/* Left: Wordmark & description */}
+            <div className="space-y-4 lg:col-span-5">
+              <p className="font-display text-xl font-black uppercase tracking-tight text-[#f5f1e8]">
+                ROARING BULLS
+              </p>
+              <p className="max-w-sm text-sm leading-relaxed text-[#f5f1e8]/75">
+                Fixed-budget, swipe-based basket curation for tokenized equities
+                on Solana—from blue-chip xStocks to pre-IPO unicorns and memes.
+              </p>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] uppercase tracking-wide opacity-80">
-              <span>Solana Devnet Locked</span>
-              <span>Jupiter DEX Route Simulation</span>
+
+            {/* Right: 3 clean navigation columns */}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+              <div className="space-y-3">
+                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
+                  Product
+                </h3>
+                <ul className="space-y-2 text-sm text-[#f5f1e8]/75">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                      className="cursor-pointer transition-colors hover:text-sol-green"
+                    >
+                      Overview
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={handleLaunchApp}
+                      className="cursor-pointer transition-colors hover:text-sol-green"
+                    >
+                      Swipe Deck
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => router.push("/search")}
+                      className="cursor-pointer transition-colors hover:text-sol-green"
+                    >
+                      Search Catalog
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => setIsPortfolioOpen(true)}
+                      className="cursor-pointer transition-colors hover:text-sol-green"
+                    >
+                      Portfolio
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
+                  Risk Tiers
+                </h3>
+                <ul className="space-y-2 text-sm text-[#f5f1e8]/75">
+                  {(
+                    [
+                      { label: "Conservative (xStocks)", tier: "conservative" },
+                      { label: "Balanced (Pre-IPO)", tier: "balanced" },
+                      { label: "Degen (StonkFun)", tier: "degen" },
+                    ] as { label: string; tier: RiskTier }[]
+                  ).map((item) => (
+                    <li key={item.tier}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRiskTier(item.tier);
+                          setActiveTab("app");
+                        }}
+                        className="cursor-pointer text-left transition-colors hover:text-sol-green"
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
+                  Guide & Status
+                </h3>
+                <ul className="space-y-2 text-sm text-[#f5f1e8]/75">
+                  <li>
+                    <a
+                      href="#how-it-works"
+                      className="transition-colors hover:text-sol-green"
+                    >
+                      How It Works
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#demo-ticket"
+                      className="transition-colors hover:text-sol-green"
+                    >
+                      Demo Ticket
+                    </a>
+                  </li>
+                  <li className="font-mono text-xs text-[#f5f1e8]/55">
+                    Live Jupiter Prices
+                  </li>
+                  <li className="font-mono text-xs text-[#f5f1e8]/55">
+                    Solana Devnet Mock
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+
+        {/* Bottom hairline bar */}
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-6 pt-4 sm:px-6">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-[#f5f1e8]/20 pt-5 font-mono text-xs text-[#f5f1e8]/75 sm:flex-row">
+            <span>© 2026 Roaring Bulls. All rights reserved.</span>
+            <span>
+              Solana Devnet Locked • Simulated Execution • Live Prices
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

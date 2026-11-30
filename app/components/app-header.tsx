@@ -5,7 +5,6 @@ import { ClusterSelect } from "./cluster-select";
 import { WalletButton } from "./wallet-button";
 import { useBasket } from "../lib/store/basket-context";
 import { usePortfolio } from "../lib/store/portfolio-context";
-import { Layers, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
 export function AppHeader() {
@@ -19,109 +18,95 @@ export function AppHeader() {
   const router = useRouter();
   const isSearchRoute = pathname === "/search";
 
+  const cellBase =
+    "flex flex-1 sm:flex-initial items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap px-2.5 py-2 sm:px-5 sm:py-2.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider transition-colors";
+
   return (
-    <header className="paper-texture sticky top-0 z-30 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 border-b-[3px] border-ink px-4 py-3 sm:px-6">
-      {/* Brand Logo & Tagline */}
-      <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-6">
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab("landing");
-            router.push("/");
-          }}
-          className="group flex cursor-pointer items-center gap-2.5 text-left"
-        >
-          {/* Logo sticker badge — theme-matched brand mark */}
-          <div className="ink-border ink-shadow-sm flex h-9 w-9 shrink-0 items-center justify-center bg-paper p-0.5 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-            <img
-              src="/logo-light.png"
-              alt="Roaring Bulls logo"
-              className="h-full w-full object-contain dark:hidden"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-            <img
-              src="/logo-dark.png"
-              alt=""
-              aria-hidden="true"
-              className="hidden h-full w-full object-contain dark:block"
-            />
-          </div>
-
-          <div>
-            <span className="text-lg font-display font-black tracking-tight text-ink">
-              Roaring Bulls
-            </span>
-          </div>
-        </button>
-
-        {/* View Switcher: Overview vs Swipe Deck */}
-        <div className="ink-border-thin flex items-center whitespace-nowrap bg-paper-white p-1 text-xs font-semibold text-ink">
+    <header className="paper-texture sticky top-0 z-30 w-full border-b-[3px] border-ink">
+      <div className="mx-auto flex w-full max-w-[1780px] flex-wrap items-center justify-between gap-y-3 px-[4vw] py-3.5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+        {/* Left: Bold text-only brand wordmark */}
+        <div className="lg:justify-self-start">
           <button
             type="button"
             onClick={() => {
               setActiveTab("landing");
               router.push("/");
             }}
-            className={`cursor-pointer px-2.5 py-1.5 font-display text-xs transition-all duration-200 sm:px-3.5 ${
+            className="cursor-pointer text-left"
+          >
+            <span className="font-display text-lg font-black uppercase tracking-tight text-ink sm:text-xl">
+              Roaring Bulls
+            </span>
+          </button>
+        </div>
+
+        {/* Center: Joined 4-cell color-blocked segmented navigation */}
+        <nav
+          aria-label="Primary"
+          className="ink-border-thin ink-shadow-sm order-3 flex w-full items-stretch divide-x-2 divide-ink bg-paper sm:w-auto lg:order-none lg:justify-self-center"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("landing");
+              router.push("/");
+            }}
+            className={`${cellBase} ${
               activeTab === "landing" && !isSearchRoute
-                ? "ink-border-thin bg-sol-yellow font-bold"
-                : "opacity-60 hover:opacity-100"
+                ? "bg-ink text-paper"
+                : "bg-paper text-ink hover:bg-paper-deep"
             }`}
           >
             Overview
           </button>
+
+          <button
+            type="button"
+            onClick={() => router.push("/search")}
+            className={`${cellBase} ${
+              isSearchRoute
+                ? "bg-ink text-paper"
+                : "bg-paper text-ink hover:bg-paper-deep"
+            }`}
+          >
+            Search
+          </button>
+
           <button
             type="button"
             onClick={() => {
               setActiveTab("app");
               router.push("/");
             }}
-            className={`flex cursor-pointer items-center gap-1.5 px-2.5 py-1.5 font-display text-xs transition-all duration-200 sm:gap-2 sm:px-3.5 ${
+            className={`${cellBase} ${
               activeTab === "app" && !isSearchRoute
-                ? "ink-border-thin bg-sol-green font-bold"
-                : "opacity-60 hover:opacity-100"
+                ? "bg-ink text-paper"
+                : "bg-sol-yellow text-[#111111] hover:bg-sol-green"
             }`}
           >
-            <span>Swipe Deck</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+            Swipe Deck
           </button>
+
           <button
             type="button"
-            onClick={() => router.push("/search")}
-            className={`flex cursor-pointer items-center gap-1.5 px-2.5 py-1.5 font-display text-xs transition-all duration-200 sm:gap-2 sm:px-3.5 ${
-              isSearchRoute
-                ? "ink-border-thin bg-paper font-bold"
-                : "opacity-60 hover:opacity-100"
-            }`}
+            onClick={() => setIsPortfolioOpen(true)}
+            className={`${cellBase} bg-sol-pink text-[#111111] hover:brightness-95`}
           >
-            <Search className="h-3.5 w-3.5" strokeWidth={3} />
-            <span>Search</span>
+            <span>Portfolio</span>
+            {totalActive > 0 && (
+              <span className="ink-border-thin flex h-4 min-w-4 items-center justify-center bg-paper-white px-1 font-mono text-[10px] font-bold text-ink">
+                {totalActive}
+              </span>
+            )}
           </button>
+        </nav>
+
+        {/* Right: Lightweight status + theme + framed Connect Wallet */}
+        <div className="flex items-center justify-end gap-2 sm:gap-3 lg:justify-self-end">
+          <ClusterSelect />
+          <ThemeToggle />
+          <WalletButton />
         </div>
-      </div>
-
-      {/* Right Controls */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* Portfolio Drawer Button */}
-        <button
-          onClick={() => setIsPortfolioOpen(true)}
-          className="ink-border ink-shadow-sm ink-press relative flex cursor-pointer items-center gap-2 bg-sol-pink px-3.5 py-1.5 text-xs font-medium text-white"
-        >
-          <Layers className="h-4 w-4 text-white" />
-          <span className="hidden font-display text-xs sm:inline">
-            Portfolio
-          </span>
-          {totalActive > 0 && (
-            <span className="ink-border-thin flex h-4 min-w-4 items-center justify-center bg-paper-white px-1 font-mono text-[10px] font-bold text-ink">
-              {totalActive}
-            </span>
-          )}
-        </button>
-
-        <ClusterSelect />
-        <ThemeToggle />
-        <WalletButton />
       </div>
     </header>
   );
