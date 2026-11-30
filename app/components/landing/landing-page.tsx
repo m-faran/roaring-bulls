@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useBasket } from "@/app/lib/store/basket-context";
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { HeroSection } from "./hero-variants";
 
 const TICKER_ITEMS = [
   "TSLAx +14.85%",
@@ -100,117 +101,8 @@ export function LandingPage() {
         </div>
       </div>
 
-      {/* ============ HERO: asymmetric desk ============ */}
-      <section className="relative overflow-hidden">
-        {/* halftone patch, top right */}
-        <div className="halftone pointer-events-none absolute -right-10 -top-10 h-72 w-72 rotate-12 opacity-20" />
-        {/* green blob sticker, left */}
-        <div className="pointer-events-none absolute -left-24 top-40 h-64 w-64 rotate-6 rounded-full bg-sol-green opacity-20" />
-
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Headline block */}
-            <div className="space-y-8 lg:col-span-7">
-              <h1 className="text-4xl font-bold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-                INVEST IN
-                <br />
-                GLOBAL EQUITIES.
-                <br />
-                <span className="ink-border ink-shadow inline-block rotate-1 bg-sol-green px-3 pb-1">
-                  ONE BASKET
-                </span>{" "}
-                AT A TIME.
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed sm:text-lg">
-                Traditional trading makes investing rigid and boring.
-                <strong>Roaring Bulls makes trading fun</strong> by offering a
-                fixed-budget, swipe-based basket curation for onchain solana
-                stocks.
-              </p>
-
-              <div className="flex flex-col items-start gap-4 sm:flex-row">
-                <button
-                  onClick={handleLaunchApp}
-                  className="ink-border ink-shadow ink-press inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-sol-green px-8 py-4 text-sm font-bold uppercase tracking-wide sm:w-auto"
-                >
-                  <span>Launch Roaring Bulls App</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={3} />
-                </button>
-
-                <a
-                  href="#how-it-works"
-                  className="ink-border-thin ink-press inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-paper-white px-6 py-4 text-sm font-bold sm:w-auto"
-                >
-                  <span>How the Ritual Works</span>
-                  <ChevronDown className="h-4 w-4" strokeWidth={3} />
-                </a>
-              </div>
-            </div>
-
-            {/* Stamp sticker column */}
-            <div className="flex items-center justify-center lg:col-span-5">
-              <div className="ink-border ink-shadow-lg w-full max-w-[440px] -rotate-2 bg-paper-white p-6 sm:p-8">
-                <div className="aspect-square w-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-                  <img
-                    src="/logo-light.png"
-                    alt="Roaring Bulls logo"
-                    className="h-full w-full object-contain dark:hidden"
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-                  <img
-                    src="/logo-dark.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="hidden h-full w-full object-contain dark:block"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Feature stickers */}
-          <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-4">
-            {[
-              {
-                label: "Non-Custodial",
-                value: "Email Login via Privy",
-                bg: "bg-paper-white",
-                tilt: "-rotate-1",
-              },
-              {
-                label: "Execution",
-                value: "Atomic Jupiter Swaps",
-                bg: "bg-sol-green",
-                tilt: "rotate-1",
-              },
-              {
-                label: "Asset Universe",
-                value: "3 Curated Risk Tiers",
-                bg: "bg-paper-white",
-                tilt: "-rotate-1",
-              },
-              {
-                label: "Guardrails",
-                value: "Auto Compliance Filter",
-                bg: "bg-sol-yellow",
-                tilt: "rotate-1",
-              },
-            ].map((f) => (
-              <div
-                key={f.label}
-                className={`ink-border ink-shadow-sm ${f.bg} ${f.tilt} p-4 transition-transform duration-200 hover:rotate-0`}
-              >
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest opacity-70">
-                  {f.label}
-                </span>
-                <p className="mt-1 text-sm font-bold">{f.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ============ HERO ============ */}
+      <HeroSection onLaunch={handleLaunchApp} />
 
       {/* ============ INTERACTIVE DEMO: paper ticket ============ */}
       <section className="border-y-[3px] border-ink bg-paper-deep">
