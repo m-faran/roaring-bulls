@@ -72,7 +72,7 @@ export function AppHeader() {
       label: "Swipe Deck",
       isActive: activeTab === "app" && !isSearchRoute,
       activeClass: "bg-ink text-paper",
-      idleClass: "bg-sol-yellow text-[#111111] hover:bg-sol-green",
+      idleClass: "bg-sol-green text-[#111111] hover:brightness-95",
       onClick: () => {
         setActiveTab("app");
         router.push("/");
@@ -82,8 +82,8 @@ export function AppHeader() {
       id: "portfolio",
       label: "Portfolio",
       isActive: false,
-      activeClass: "bg-sol-pink text-[#111111]",
-      idleClass: "bg-sol-pink text-[#111111] hover:brightness-95",
+      activeClass: "bg-paper text-ink",
+      idleClass: "bg-paper text-ink hover:bg-paper-deep",
       badge: totalActive,
       onClick: () => {
         setIsPortfolioOpen(true);
@@ -111,7 +111,7 @@ export function AppHeader() {
             }}
             className="cursor-pointer text-left"
           >
-            <span className="whitespace-nowrap font-display text-xs font-black uppercase tracking-tight text-ink min-[400px]:text-base sm:text-xl">
+            <span className="whitespace-nowrap font-poster text-xl font-normal uppercase tracking-wide text-ink min-[400px]:text-2xl sm:text-[1.75rem]">
               Roaring Bulls
             </span>
           </button>

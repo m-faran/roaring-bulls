@@ -33,7 +33,6 @@ export function LandingPage() {
       tier: "Balanced • Pre-IPO",
       price: "$112.50",
       change: "+22.4%",
-      accent: "bg-sol-violet",
       logo: "https://unavatar.io/spacex.com",
     },
     {
@@ -42,7 +41,6 @@ export function LandingPage() {
       tier: "Conservative • Blue Chip",
       price: "$242.84",
       change: "+14.8%",
-      accent: "bg-sol-green",
       logo: "https://unavatar.io/tesla.com",
     },
     {
@@ -51,7 +49,6 @@ export function LandingPage() {
       tier: "Balanced • Pre-IPO",
       price: "$157.00",
       change: "+35.8%",
-      accent: "bg-sol-violet",
       logo: "https://unavatar.io/openai.com",
     },
     {
@@ -60,7 +57,6 @@ export function LandingPage() {
       tier: "Degen • Meme Paired",
       price: "$0.0145",
       change: "+98.4%",
-      accent: "bg-sol-pink",
       logo: "https://unavatar.io/nvidia.com",
     },
   ];
@@ -232,7 +228,7 @@ export function LandingPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left: copy */}
             <div className="space-y-5 lg:col-span-6">
-              <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              <h2 className="font-poster text-4xl font-normal uppercase leading-[0.95] tracking-[-0.01em] sm:text-5xl">
                 No complex order books. Just set a budget and swipe.
               </h2>
               <p className="max-w-lg leading-relaxed">
@@ -266,8 +262,8 @@ export function LandingPage() {
                     Roaring Bulls • Demo Ticket
                   </span>
                   <span className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-sol-pink" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-sol-yellow" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-paper/25" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-paper/25" />
                     <span className="h-2.5 w-2.5 rounded-full bg-sol-green" />
                   </span>
                 </div>
@@ -287,9 +283,7 @@ export function LandingPage() {
                   <div className="ink-border-thin ink-shadow-sm bg-paper p-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div
-                          className={`ink-border-thin ${currentDemoAsset.accent} flex h-10 w-10 items-center justify-center overflow-hidden p-1`}
-                        >
+                        <div className="ink-border-thin flex h-10 w-10 items-center justify-center overflow-hidden bg-paper-white p-1">
                           <img
                             src={currentDemoAsset.logo}
                             alt={currentDemoAsset.name}
@@ -325,7 +319,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={() => handleDemoSwipe("left")}
-                      className="ink-border ink-shadow-sm ink-press flex cursor-pointer items-center justify-center gap-1.5 bg-sol-pink py-2.5 text-xs font-bold uppercase tracking-wide text-white"
+                      className="ink-border ink-shadow-sm ink-press flex cursor-pointer items-center justify-center gap-1.5 bg-sol-pink py-2.5 text-xs font-bold uppercase tracking-wide text-[#111111]"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" strokeWidth={3} />
                       <span>Skip</span>
@@ -333,7 +327,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={() => handleDemoSwipe("right")}
-                      className="ink-border ink-shadow-sm ink-press flex cursor-pointer items-center justify-center gap-1.5 bg-sol-green py-2.5 text-xs font-bold uppercase tracking-wide"
+                      className="ink-border ink-shadow-sm ink-press flex cursor-pointer items-center justify-center gap-1.5 bg-sol-green py-2.5 text-xs font-bold uppercase tracking-wide text-[#111111]"
                     >
                       <span>Add (0.1 SOL)</span>
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={3} />
@@ -358,13 +352,12 @@ export function LandingPage() {
 
       {/* ============ THE 3-STEP RITUAL ============ */}
       <section id="how-it-works" className="relative">
-        <div className="halftone pointer-events-none absolute left-1/4 top-0 h-40 w-40 -rotate-6 opacity-15" />
         <div className="mx-auto max-w-6xl space-y-12 px-4 py-20 sm:px-6">
           <div className="max-w-2xl space-y-3">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-poster text-4xl font-normal uppercase leading-[0.95] tracking-[-0.01em] sm:text-5xl">
               How the Roaring Bulls Ritual Works
             </h2>
-            <p>
+            <p className="text-ink-soft">
               A frictionless investing ritual engineered from the ground up for
               modern retail.
             </p>
@@ -374,8 +367,6 @@ export function LandingPage() {
             {[
               {
                 num: "01",
-                bg: "bg-sol-yellow",
-                tilt: "md:-rotate-1",
                 title: "Set Your Boundaries",
                 body: (
                   <>
@@ -388,8 +379,6 @@ export function LandingPage() {
               },
               {
                 num: "02",
-                bg: "bg-sol-green",
-                tilt: "md:rotate-1",
                 title: "The Swipe Discovery",
                 body: (
                   <>
@@ -402,8 +391,6 @@ export function LandingPage() {
               },
               {
                 num: "03",
-                bg: "bg-sol-violet",
-                tilt: "md:-rotate-1",
                 title: "1-Click Atomic Execution",
                 body: (
                   <>
@@ -418,14 +405,14 @@ export function LandingPage() {
             ].map((step) => (
               <div
                 key={step.num}
-                className={`ink-border ink-shadow ${step.tilt} space-y-4 bg-paper-white p-6 transition-transform duration-200 hover:rotate-0`}
+                className="ink-border ink-shadow space-y-4 bg-paper-white p-6"
               >
-                <div
-                  className={`ink-border-thin flex h-12 w-12 items-center justify-center ${step.bg} text-lg font-bold`}
-                >
+                <div className="ink-border-thin flex h-12 w-12 items-center justify-center bg-ink font-mono text-lg font-bold text-paper">
                   {step.num}
                 </div>
-                <h3 className="text-lg font-bold">{step.title}</h3>
+                <h3 className="font-sans text-xl font-extrabold tracking-tight">
+                  {step.title}
+                </h3>
                 <p className="text-sm leading-relaxed opacity-80">
                   {step.body}
                 </p>
@@ -439,10 +426,10 @@ export function LandingPage() {
       <section className="border-y-[3px] border-ink bg-paper-deep">
         <div className="mx-auto max-w-6xl space-y-12 px-4 py-20 sm:px-6">
           <div className="max-w-2xl space-y-3">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-poster text-4xl font-normal uppercase leading-[0.95] tracking-[-0.01em] sm:text-5xl">
               Three Risk-Tiered Asset Modes
             </h2>
-            <p>
+            <p className="text-ink-soft">
               Seamlessly switch between public blue chips, pre-IPO unicorns, and
               equity-paired memecoins.
             </p>
@@ -452,43 +439,40 @@ export function LandingPage() {
             {[
               {
                 badge: "Conservative Tier",
-                badgeBg: "bg-sol-green",
+                badgeClass: "bg-sol-green text-[#111111]",
                 source: "Backed xStocks",
                 title: "Public Blue Chips & ETFs",
                 body: "1:1 tokenized tracker certificates for public equities held in Swiss custody with 24/7 DeFi composability.",
                 tickers: ["TSLAx", "NVDAx", "AAPLx", "SPYx", "COINx"],
                 foot: "Low volatility • Audited custodial backing",
-                tilt: "md:-rotate-2",
               },
               {
                 badge: "Balanced Tier",
-                badgeBg: "bg-sol-violet",
+                badgeClass: "bg-ink text-paper",
                 source: "PreStocks & Tessera",
                 title: "Pre-IPO Unicorns",
                 body: "Private equity exposure via Cayman SPVs backed by on-chain Chainlink Proof-of-Reserve.",
                 tickers: ["SpaceX", "OpenAI", "Anthropic", "Kalshi", "Stripe"],
                 foot: "Moderate volatility • Chainlink PoR verified",
-                tilt: "md:rotate-1",
               },
               {
                 badge: "Degen Tier",
-                badgeBg: "bg-sol-pink",
+                badgeClass: "bg-sol-pink text-[#111111]",
                 source: "StonkFun LaunchLab",
                 title: "Equity-Paired Memecoins",
                 body: "Raydium bonding curves pairing meme liquidity directly against stocks, with 60% fee buyback & burn flywheels.",
                 tickers: ["STONK", "TSLADOGE", "NVDAAPE", "ELONX"],
                 foot: "High volatility • Automated fee buybacks",
-                tilt: "md:rotate-2",
               },
             ].map((tier) => (
               <div
                 key={tier.badge}
-                className={`ink-border ink-shadow ${tier.tilt} flex flex-col justify-between bg-paper-white p-6 transition-transform duration-200 hover:rotate-0`}
+                className="ink-border ink-shadow flex flex-col justify-between bg-paper-white p-6"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`ink-border-thin ${tier.badgeBg} px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white`}
+                      className={`ink-border-thin ${tier.badgeClass} px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide`}
                     >
                       {tier.badge}
                     </span>
@@ -496,7 +480,9 @@ export function LandingPage() {
                       {tier.source}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold">{tier.title}</h3>
+                  <h3 className="font-sans text-xl font-extrabold tracking-tight">
+                    {tier.title}
+                  </h3>
                   <p className="text-sm leading-relaxed opacity-80">
                     {tier.body}
                   </p>
@@ -521,28 +507,23 @@ export function LandingPage() {
       </section>
 
       {/* ============ MANIFESTO: taped poster ============ */}
-      <section className="border-t-[3px] border-ink bg-paper-deep">
+      <section className="border-t-[3px] border-ink bg-paper">
         <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-          <div className="ink-border ink-shadow-lg relative mx-auto max-w-2xl bg-paper-white px-8 py-16 sm:px-12 sm:py-20">
-            {/* tape strips */}
-            <span
+          <div className="ink-border ink-shadow-lg mx-auto max-w-2xl overflow-hidden bg-paper-white">
+            <div
               aria-hidden="true"
-              className="absolute -top-3 left-10 h-7 w-24 -rotate-6 bg-sol-yellow opacity-80"
+              className="h-3 w-full border-b-[3px] border-ink bg-sol-green"
             />
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 right-10 h-7 w-24 rotate-6 bg-sol-green opacity-80"
-            />
-            <div className="space-y-6">
-              <div className="font-mono text-4xl font-bold text-sol-green">
+            <div className="space-y-6 px-8 py-14 sm:px-12 sm:py-16">
+              <div className="font-poster text-6xl leading-none text-sol-green">
                 “
               </div>
-              <h3 className="text-2xl font-bold leading-snug tracking-tight sm:text-4xl">
+              <h3 className="font-poster text-3xl font-normal uppercase leading-[1.06] tracking-[-0.01em] text-ink sm:text-5xl">
                 Investing should be frictionless.
                 <br />
-                DCA n Limit Orders should feel simple.
+                DCA &amp; Limit Orders should feel simple.
                 <br />
-                <span className="inline-block -rotate-1 bg-sol-yellow px-2">
+                <span className="ink-border-thin mt-2 inline-block bg-sol-green px-3 py-1 text-[#111111]">
                   Portfolio building should be fun.
                 </span>
               </h3>
@@ -552,13 +533,29 @@ export function LandingPage() {
       </section>
 
       {/* ============ FINAL CTA ============ */}
-      <section className="bg-sol-violet">
-        <div className="mx-auto max-w-4xl space-y-8 px-4 py-20 text-center text-white sm:px-6">
-          <div className="space-y-3">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
+      <section className="relative overflow-hidden border-t-[3px] border-ink bg-paper-deep text-ink">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 dark:hidden"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 52% 70% at 88% 85%, rgba(20, 241, 149, 0.42) 0%, transparent 72%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 hidden dark:block"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 52% 70% at 88% 85%, rgba(20, 241, 149, 0.22) 0%, transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-4xl space-y-8 px-4 py-20 text-center sm:px-6">
+          <div className="space-y-4">
+            <h2 className="font-poster text-4xl font-normal uppercase leading-[0.94] tracking-[-0.01em] text-ink sm:text-6xl">
               Ready to assemble your equity basket?
             </h2>
-            <p className="mx-auto max-w-lg text-sm opacity-90 sm:text-base">
+            <p className="mx-auto max-w-lg text-sm font-medium text-ink-soft sm:text-base">
               Launch Roaring Bulls on Solana Devnet. Configure your strategy in
               30 seconds and start swiping.
             </p>
@@ -567,9 +564,9 @@ export function LandingPage() {
           <div>
             <button
               onClick={handleLaunchApp}
-              className="ink-border ink-shadow-lg ink-press inline-flex cursor-pointer items-center gap-2.5 bg-sol-green px-10 py-4 text-base font-bold uppercase tracking-wide text-ink"
+              className="ink-border ink-shadow-lg ink-press inline-flex cursor-pointer items-center gap-2.5 bg-sol-green px-10 py-4 text-base font-bold uppercase tracking-wide text-[#111111]"
             >
-              <span>Launch Roaring Bulls App & Start Swiping</span>
+              <span>Start Swiping</span>
               <ArrowRight className="h-5 w-5" strokeWidth={3} />
             </button>
           </div>
@@ -577,34 +574,49 @@ export function LandingPage() {
       </section>
 
       {/* ============ ILLUSTRATED FOOTER ============ */}
-      <footer className="relative flex w-full flex-col justify-between overflow-hidden border-t-[3px] border-ink bg-[#121212] text-[#f5f1e8] md:min-h-[760px] lg:min-h-[820px]">
-        {/* Desktop (md+) full-bleed trading bull illustration */}
+      <footer className="relative flex w-full flex-col justify-between overflow-hidden border-t-[3px] border-ink bg-[#f5f1e8] text-[#111111] dark:bg-[#121212] dark:text-[#f5f1e8] md:min-h-[760px] lg:min-h-[820px]">
+        {/* Desktop (md+) full-bleed trading bull illustrations (Light & Dark) */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
+        <img
+          src="/footer-bull-light.jpg"
+          alt="Roaring Bulls mascot trading stocks at a desk"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-bottom md:block md:dark:hidden"
+        />
         {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
         <img
           src="/footer-bull-2.jpg"
-          alt="Roaring Bulls mascot trading stocks at a desk"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-bottom md:block"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-bottom md:dark:block"
         />
 
-        {/* Desktop top & bottom scrims */}
+        {/* Desktop top & bottom scrims (Light & Dark) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden md:block"
+          className="pointer-events-none absolute inset-0 hidden md:block md:dark:hidden"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(245, 241, 232, 0.92) 0%, rgba(245, 241, 232, 0.35) 26%, transparent 46%), linear-gradient(to top, rgba(245, 241, 232, 0.94) 0%, rgba(245, 241, 232, 0.55) 11%, transparent 21%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden md:dark:block"
           style={{
             background:
               "linear-gradient(to bottom, rgba(18, 18, 18, 0.88) 0%, rgba(18, 18, 18, 0.42) 26%, transparent 48%), linear-gradient(to top, rgba(14, 15, 20, 0.90) 0%, rgba(14, 15, 20, 0.35) 14%, transparent 24%)",
           }}
         />
 
-        {/* Top content grid (clean #121212 surface on mobile so links never collide with bull) */}
+        {/* Top content grid (clean surface on mobile so links never collide with bull) */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-4 pt-10 sm:px-6 md:pb-0 md:pt-14">
           <div className="grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-12">
             {/* Left: Wordmark & description */}
             <div className="space-y-3 lg:col-span-5">
-              <p className="font-display text-xl font-black uppercase tracking-tight text-[#f5f1e8]">
+              <p className="font-poster text-2xl font-normal uppercase tracking-wide text-[#111111] dark:text-[#f5f1e8]">
                 ROARING BULLS
               </p>
-              <p className="max-w-sm text-sm leading-relaxed text-[#f5f1e8]/75">
+              <p className="max-w-sm text-sm leading-relaxed text-[#111111]/75 dark:text-[#f5f1e8]/75">
                 Fixed-budget, swipe-based basket curation for tokenized equities
                 on Solana—from blue-chip xStocks to pre-IPO unicorns and memes.
               </p>
@@ -613,15 +625,15 @@ export function LandingPage() {
             {/* Right: 3 clean navigation columns */}
             <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:col-span-7">
               <div className="space-y-2.5">
-                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
+                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#f5f1e8]">
                   Product
                 </h3>
-                <ul className="space-y-2 text-sm text-[#f5f1e8]/75">
+                <ul className="space-y-2 text-sm text-[#111111]/80 dark:text-[#f5f1e8]/75">
                   <li>
                     <button
                       type="button"
                       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                      className="cursor-pointer transition-colors hover:text-sol-green"
+                      className="cursor-pointer transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                     >
                       Overview
                     </button>
@@ -630,7 +642,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={handleLaunchApp}
-                      className="cursor-pointer transition-colors hover:text-sol-green"
+                      className="cursor-pointer transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                     >
                       Swipe Deck
                     </button>
@@ -639,7 +651,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={() => router.push("/search")}
-                      className="cursor-pointer transition-colors hover:text-sol-green"
+                      className="cursor-pointer transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                     >
                       Search Catalog
                     </button>
@@ -648,7 +660,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={() => setIsPortfolioOpen(true)}
-                      className="cursor-pointer transition-colors hover:text-sol-green"
+                      className="cursor-pointer transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                     >
                       Portfolio
                     </button>
@@ -657,10 +669,10 @@ export function LandingPage() {
               </div>
 
               <div className="space-y-2.5">
-                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
+                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#f5f1e8]">
                   Risk Tiers
                 </h3>
-                <ul className="space-y-2 text-sm text-[#f5f1e8]/75">
+                <ul className="space-y-2 text-sm text-[#111111]/80 dark:text-[#f5f1e8]/75">
                   {(
                     [
                       { label: "Conservative (xStocks)", tier: "conservative" },
@@ -675,7 +687,7 @@ export function LandingPage() {
                           setRiskTier(item.tier);
                           setActiveTab("app");
                         }}
-                        className="cursor-pointer text-left transition-colors hover:text-sol-green"
+                        className="cursor-pointer text-left transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                       >
                         {item.label}
                       </button>
@@ -685,14 +697,14 @@ export function LandingPage() {
               </div>
 
               <div className="space-y-2.5">
-                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#f5f1e8]">
+                <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#f5f1e8]">
                   Guide & Status
                 </h3>
-                <ul className="space-y-2 text-sm text-[#f5f1e8]/75">
+                <ul className="space-y-2 text-sm text-[#111111]/80 dark:text-[#f5f1e8]/75">
                   <li>
                     <a
                       href="#how-it-works"
-                      className="transition-colors hover:text-sol-green"
+                      className="transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                     >
                       How It Works
                     </a>
@@ -700,15 +712,15 @@ export function LandingPage() {
                   <li>
                     <a
                       href="#demo-ticket"
-                      className="transition-colors hover:text-sol-green"
+                      className="transition-colors hover:text-[#111111] hover:underline hover:decoration-sol-green hover:decoration-2 hover:underline-offset-4 dark:hover:text-sol-green dark:hover:no-underline"
                     >
                       Demo Ticket
                     </a>
                   </li>
-                  <li className="font-mono text-xs text-[#f5f1e8]/55">
+                  <li className="font-mono text-xs text-[#111111]/60 dark:text-[#f5f1e8]/55">
                     Live Jupiter Prices
                   </li>
-                  <li className="font-mono text-xs text-[#f5f1e8]/55">
+                  <li className="font-mono text-xs text-[#111111]/60 dark:text-[#f5f1e8]/55">
                     Solana Devnet Mock
                   </li>
                 </ul>
@@ -721,13 +733,28 @@ export function LandingPage() {
         <div className="relative my-2 w-full md:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
           <img
-            src="/footer-bull-2.jpg"
+            src="/footer-bull-light.jpg"
             alt="Roaring Bulls mascot trading stocks at a desk"
-            className="aspect-[16/9] w-full select-none object-cover object-center"
+            className="aspect-[16/9] w-full select-none object-cover object-center dark:hidden"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 dark:hidden"
+            style={{
+              background:
+                "linear-gradient(to bottom, #f5f1e8 0%, rgba(245, 241, 232, 0) 22%), linear-gradient(to top, #f5f1e8 0%, rgba(245, 241, 232, 0) 22%)",
+            }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static footer illustration */}
+          <img
+            src="/footer-bull-2.jpg"
+            alt=""
+            aria-hidden="true"
+            className="hidden aspect-[16/9] w-full select-none object-cover object-center dark:block"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden dark:block"
             style={{
               background:
                 "linear-gradient(to bottom, #121212 0%, rgba(18, 18, 18, 0) 24%), linear-gradient(to top, #121212 0%, rgba(18, 18, 18, 0) 24%)",
@@ -737,7 +764,7 @@ export function LandingPage() {
 
         {/* Bottom hairline bar */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 md:pt-4">
-          <div className="flex flex-col items-center justify-between gap-2 border-t border-[#f5f1e8]/20 pt-4 text-center font-mono text-[11px] text-[#f5f1e8]/75 sm:flex-row sm:text-left sm:text-xs">
+          <div className="flex flex-col items-center justify-between gap-2 border-t border-[#111111]/20 pt-4 text-center font-mono text-[11px] text-[#111111]/75 dark:border-[#f5f1e8]/20 dark:text-[#f5f1e8]/75 sm:flex-row sm:text-left sm:text-xs">
             <span>© 2026 Roaring Bulls. All rights reserved.</span>
             <span>
               Solana Devnet Locked • Simulated Execution • Live Prices
